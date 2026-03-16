@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Naga N. Dadireddy — Business & Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ─── RESET & VARS ─── */
+:root{
+  --black:#05050a;
+  --white:#F5F3EE;
+  --red:#D90000;
+  --red-hi:#FF1A1A;
+  --red-glow:rgba(217,0,0,.18);
+  --wdim:rgba(245,243,238,.55);
+  --wfaint:rgba(245,243,238,.09);
+  --wline:rgba(245,243,238,.1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;
+  line-height:1.6;
+  overflow-x:hidden;
+  cursor:none;
+}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:#05050a;}
+::-webkit-scrollbar-thumb{background:var(--red);}
+
+/* ─── CURSOR ─── */
+#cx{position:fixed;pointer-events:none;z-index:9999;width:34px;height:34px;
+  border-radius:50%;border:1.5px solid var(--red);transform:translate(-50%,-50%);
+  transition:width .18s,height .18s,background .18s;}
+#cy{position:fixed;pointer-events:none;z-index:9999;width:6px;height:6px;
+  border-radius:50%;background:var(--red);transform:translate(-50%,-50%);
+  box-shadow:0 0 12px var(--red);}
+body.hov #cx{width:52px;height:52px;background:rgba(217,0,0,.08);}
+
+/* ─── PERSISTENT CANVAS ─── */
+#bgc{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.65;}
+
+/* ─── GRAIN ─── */
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size:180px;opacity:.5;}
+
+/* ─── NAV ─── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:600;
+  height:66px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 52px;
+  background:rgba(5,5,10,.9);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--wline);}
+.nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--red) 40%,var(--red) 60%,transparent);
+  opacity:.5;}
+.nav-logo{font-family:'Bebas Neue';font-size:1.4rem;letter-spacing:5px;color:var(--white);
+  display:flex;align-items:center;gap:4px;}
+.nav-logo b{color:var(--red);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-a{font-family:'IBM Plex Mono';font-size:.65rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--wdim);background:none;border:none;cursor:none;transition:color .2s;
+  position:relative;padding-bottom:4px;}
+.nav-a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+  background:var(--red);transition:width .3s;}
+.nav-a:hover,.nav-a.act{color:var(--white);}
+.nav-a:hover::after,.nav-a.act::after{width:100%;}
+.nav-hire{font-family:'IBM Plex Mono';font-size:.62rem;letter-spacing:2px;text-transform:uppercase;
+  padding:9px 22px;border:1.5px solid var(--red);background:transparent;color:var(--red);
+  cursor:none;transition:all .25s;}
+.nav-hire:hover{background:var(--red);color:var(--white);}
+
+/* ─── SECTIONS ─── */
+section{position:relative;z-index:2;overflow:hidden;}
+.wrap{max-width:1140px;margin:0 auto;padding:0 52px;}
+.s-label{font-family:'IBM Plex Mono';font-size:.7rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--red);display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.s-label::before{content:'';width:30px;height:1px;background:var(--red);}
+.s-ttl{font-family:'Bebas Neue';font-size:clamp(3.2rem,5.5vw,5.2rem);letter-spacing:2px;
+  line-height:1;margin-bottom:64px;color:var(--white);}
+.s-ttl em{color:var(--red);font-style:normal;}
+
+/* REVEALS */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s;}
+.rv.in{opacity:1;transform:none;}
+.rvl{opacity:0;transform:translateX(-28px);transition:opacity .8s,transform .8s;}
+.rvl.in{opacity:1;transform:none;}
+.rvr{opacity:0;transform:translateX(28px);transition:opacity .8s,transform .8s;}
+.rvr.in{opacity:1;transform:none;}
+.d1{transition-delay:.1s!important;}.d2{transition-delay:.2s!important;}
+.d3{transition-delay:.3s!important;}.d4{transition-delay:.4s!important;}
+
+/* ─── DIVIDER ─── */
+.div-line{height:1px;background:linear-gradient(90deg,transparent,rgba(217,0,0,.3) 40%,rgba(217,0,0,.3) 60%,transparent);}
+
+/* ══════════════════════════
+   HERO
+══════════════════════════ */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:66px;}
+/* Iowa State University architecture outline */
+.isu-bg{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+.isu-bg svg{position:absolute;bottom:0;right:-2%;width:58%;opacity:.065;}
+
+.hero-grid{display:grid;grid-template-columns:1fr 430px;gap:64px;align-items:center;
+  padding:80px 0;position:relative;z-index:3;}
+
+.hero-eyebrow{font-family:'IBM Plex Mono';font-size:.72rem;letter-spacing:5px;text-transform:uppercase;
+  color:var(--red);margin-bottom:20px;display:flex;align-items:center;gap:10px;
+  opacity:0;animation:fup .7s .2s ease forwards;}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--red);}
+
+.hero-name{font-family:'Bebas Neue';font-size:clamp(4.5rem,8vw,9rem);
+  line-height:.9;letter-spacing:1px;margin-bottom:22px;
+  opacity:0;animation:fup .7s .35s ease forwards;}
+.hero-name .first{color:var(--red);}
+.hero-name .last{display:block;color:var(--white);}
+.hero-name .out{display:block;-webkit-text-stroke:1.5px rgba(245,243,238,.2);color:transparent;}
+
+.hero-role{font-size:1.35rem;font-weight:400;font-style:italic;color:var(--wdim);
+  line-height:1.7;margin-bottom:28px;
+  opacity:0;animation:fup .7s .5s ease forwards;}
+.hero-role strong{color:var(--white);font-style:normal;font-weight:600;}
+
+.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:36px;
+  opacity:0;animation:fup .7s .65s ease forwards;}
+.htag{font-family:'IBM Plex Mono';font-size:.64rem;letter-spacing:1px;padding:6px 15px;
+  border:1px solid var(--wline);color:var(--wdim);transition:all .2s;}
+.htag:hover{border-color:var(--red);color:var(--red);}
+
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;
+  opacity:0;animation:fup .7s .8s ease forwards;}
+.btn-r{font-family:'IBM Plex Mono';font-size:.64rem;letter-spacing:2px;text-transform:uppercase;
+  padding:14px 30px;background:var(--red);color:var(--white);border:none;cursor:none;
+  transition:all .25s;display:inline-block;}
+.btn-r:hover{background:var(--red-hi);transform:translateY(-2px);box-shadow:0 8px 28px rgba(217,0,0,.3);}
+.btn-o{font-family:'IBM Plex Mono';font-size:.64rem;letter-spacing:2px;text-transform:uppercase;
+  padding:13px 28px;background:transparent;color:var(--white);border:1.5px solid var(--wline);
+  cursor:none;transition:all .25s;display:inline-block;}
+.btn-o:hover{border-color:var(--white);}
+.btn-dl{font-family:'IBM Plex Mono';font-size:.64rem;letter-spacing:2px;text-transform:uppercase;
+  padding:13px 28px;background:transparent;color:var(--red);border:1.5px solid rgba(217,0,0,.4);
+  cursor:none;transition:all .25s;display:inline-block;
+  display:flex;align-items:center;gap:8px;}
+.btn-dl:hover{border-color:var(--red);background:rgba(217,0,0,.06);}
+
+/* HERO CARD */
+.hero-card{background:rgba(245,243,238,.02);border:1px solid var(--wline);
+  position:relative;overflow:hidden;
+  opacity:0;animation:fleft .8s .4s ease forwards;}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--red),rgba(217,0,0,.2));}
+.hc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--wline);}
+.hc-cell{background:var(--black);padding:26px 22px;}
+.hc-num{font-family:'Bebas Neue';font-size:3rem;color:var(--white);line-height:1;}
+.hc-num span{color:var(--red);}
+.hc-lbl{font-family:'IBM Plex Mono';font-size:.58rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--wdim);margin-top:6px;}
+.hc-avail{background:rgba(217,0,0,.06);border:1px solid rgba(217,0,0,.25);
+  padding:15px 20px;display:flex;align-items:center;gap:10px;margin-top:1px;}
+.avdot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:rp 1.8s infinite;}
+@keyframes rp{0%,100%{box-shadow:0 0 0 0 rgba(217,0,0,.5)}50%{box-shadow:0 0 0 9px rgba(217,0,0,0)}}
+.avtxt{font-family:'IBM Plex Mono';font-size:.64rem;letter-spacing:1px;color:var(--red);}
+
+.scroll-cue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;z-index:5;
+  opacity:0;animation:fup 1s 1.4s ease forwards;}
+.sc-txt{font-family:'IBM Plex Mono';font-size:.52rem;letter-spacing:4px;
+  text-transform:uppercase;color:rgba(245,243,238,.2);}
+.sc-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--red),transparent);
+  animation:sl 2s ease-in-out infinite;}
+@keyframes sl{0%,100%{transform:scaleY(.35);opacity:.35}50%{transform:scaleY(1);opacity:1}}
+
+@keyframes fup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fleft{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+
+/* ══════════════════════════
+   JOURNEY — WORLD MAP
+══════════════════════════ */
+#journey{min-height:100vh;padding:120px 0;
+  background:linear-gradient(180deg,var(--black) 0%,#0d0005 50%,var(--black) 100%);}
+.map-container{position:relative;width:100%;max-width:960px;margin:0 auto;
+  height:480px;}
+#world-canvas{position:absolute;inset:0;width:100%;height:100%;}
+
+/* Location pins */
+.pin{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;
+  z-index:4;transform:translate(-50%,-100%);}
+.pin-dot{width:14px;height:14px;border-radius:50%;background:var(--red);
+  border:2px solid var(--white);box-shadow:0 0 0 0 rgba(217,0,0,.5);
+  animation:pinPulse 2s infinite;}
+@keyframes pinPulse{
+  0%{box-shadow:0 0 0 0 rgba(217,0,0,.5)}
+  70%{box-shadow:0 0 0 14px rgba(217,0,0,0)}
+  100%{box-shadow:0 0 0 0 rgba(217,0,0,0)}
+}
+.pin-label{font-family:'IBM Plex Mono';font-size:.6rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--white);
+  background:rgba(5,5,10,.85);border:1px solid rgba(217,0,0,.4);
+  padding:3px 10px;white-space:nowrap;}
+.pin-sub{font-size:.58rem;font-style:italic;color:var(--wdim);margin-top:2px;}
+
+/* Journey story cards below map */
+.journey-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  margin-top:48px;background:var(--wline);}
+.jcard{background:var(--black);padding:36px 30px;border-right:1px solid var(--wline);
+  transition:background .3s;}
+.jcard:last-child{border-right:none;}
+.jcard:hover{background:#0d0005;}
+.jcard-step{font-family:'IBM Plex Mono';font-size:.6rem;letter-spacing:3px;
+  text-transform:uppercase;color:var(--red);margin-bottom:12px;}
+.jcard-flag{font-size:2rem;margin-bottom:14px;display:block;}
+.jcard-title{font-family:'Bebas Neue';font-size:1.8rem;letter-spacing:2px;
+  color:var(--white);margin-bottom:12px;}
+.jcard-year{font-family:'IBM Plex Mono';font-size:.6rem;letter-spacing:2px;
+  color:var(--red);margin-bottom:16px;}
+.jcard-desc{font-size:1.1rem;font-weight:400;font-style:italic;
+  color:var(--wdim);line-height:1.75;}
+.jcard-badge{display:inline-block;margin-top:16px;font-family:'IBM Plex Mono';
+  font-size:.58rem;letter-spacing:1px;padding:4px 12px;
+  border:1px solid rgba(217,0,0,.35);color:var(--red);background:rgba(217,0,0,.05);}
+
+/* ══════════════════════════
+   EXPERIENCE
+══════════════════════════ */
+#experience{padding:120px 0;background:var(--black);}
+/* ISU OUTLINE in bg */
+.isu-exp-bg{position:absolute;right:-5%;bottom:0;width:55%;opacity:.05;z-index:1;pointer-events:none;}
+
+.tl{position:relative;padding-left:44px;}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(to bottom,var(--red),rgba(217,0,0,.08));}
+.te{position:relative;margin-bottom:52px;}
+.te:last-child{margin-bottom:0;}
+.te-dot{position:absolute;left:-50px;top:24px;width:16px;height:16px;
+  border-radius:50%;background:var(--black);border:2.5px solid var(--red);
+  box-shadow:0 0 18px rgba(217,0,0,.4);}
+.te-dot::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:5px;height:5px;border-radius:50%;background:var(--red);}
+.te-card{background:rgba(245,243,238,.025);border:1px solid var(--wline);
+  border-left:2px solid var(--red);padding:32px 36px;position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s;}
+.te-card:hover{border-color:rgba(217,0,0,.45);transform:translateX(6px);}
+.te-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,var(--red),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.te-card:hover::before{transform:scaleX(1);}
+.te-co{font-family:'IBM Plex Mono';font-size:.68rem;letter-spacing:3px;
+  text-transform:uppercase;color:var(--red);margin-bottom:4px;}
+.te-period{font-family:'IBM Plex Mono';font-size:.62rem;letter-spacing:2px;
+  color:var(--wdim);margin-bottom:14px;}
+.te-role{font-family:'Bebas Neue';font-size:2.2rem;letter-spacing:2px;
+  color:var(--white);margin-bottom:18px;}
+.te-ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.te-ul li{font-size:1.1rem;font-weight:400;line-height:1.7;
+  color:rgba(245,243,238,.78);padding-left:22px;position:relative;}
+.te-ul li::before{content:'';position:absolute;left:0;top:12px;
+  width:10px;height:1.5px;background:var(--red);}
+.te-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;}
+.chip{font-family:'IBM Plex Mono';font-size:.58rem;letter-spacing:1px;padding:4px 13px;
+  border:1px solid rgba(217,0,0,.3);color:var(--red);background:rgba(217,0,0,.05);}
+
+/* ══════════════════════════
+   SKILLS
+══════════════════════════ */
+#skills{padding:120px 0;
+  background:linear-gradient(180deg,var(--black),#0d0005,var(--black));}
+.sk-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--wline);}
+.sk-cat{background:var(--black);padding:36px;
+  border:1px solid rgba(245,243,238,.04);transition:border-color .3s,background .3s;}
+.sk-cat:hover{background:#0a0005;border-color:rgba(217,0,0,.25);}
+.sk-cn{font-family:'IBM Plex Mono';font-size:.62rem;letter-spacing:3px;
+  text-transform:uppercase;color:var(--red);margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;}
+.sk-cn::after{content:'';flex:1;height:1px;background:rgba(217,0,0,.15);}
+.sk-tags{display:flex;flex-wrap:wrap;gap:9px;}
+.sk-tag{font-family:'Cormorant Garamond';font-size:1.1rem;font-style:italic;
+  font-weight:500;padding:7px 16px;border:1px solid var(--wline);
+  color:rgba(245,243,238,.72);transition:all .2s;}
+.sk-tag:hover{border-color:var(--red);color:var(--white);background:rgba(217,0,0,.05);}
+
+/* ══════════════════════════
+   EDUCATION
+══════════════════════════ */
+#education{padding:120px 0;background:var(--black);}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.edu-card{background:rgba(245,243,238,.025);border:1px solid var(--wline);
+  padding:40px;position:relative;overflow:hidden;
+  transition:transform .3s,border-color .3s;}
+.edu-card:hover{transform:translateY(-5px);border-color:rgba(217,0,0,.4);}
+.edu-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--red),rgba(217,0,0,.1));}
+/* Mandala watermark */
+.edu-card::before{content:'';position:absolute;bottom:-40px;right:-40px;
+  width:150px;height:150px;border-radius:50%;
+  border:1px dashed rgba(217,0,0,.07);
+  background:radial-gradient(circle at center,rgba(217,0,0,.025),transparent 70%);}
+.edu-flag{font-size:2.2rem;margin-bottom:18px;display:block;}
+.edu-type{font-family:'IBM Plex Mono';font-size:.62rem;letter-spacing:3px;
+  text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+.edu-uni{font-family:'Bebas Neue';font-size:1.8rem;letter-spacing:2px;
+  color:var(--white);margin-bottom:6px;}
+.edu-field{font-size:1.1rem;font-style:italic;font-weight:400;
+  color:var(--wdim);margin-bottom:18px;line-height:1.55;}
+.edu-meta{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px;}
+.edu-badge{font-family:'IBM Plex Mono';font-size:.6rem;letter-spacing:1px;padding:5px 13px;
+  border:1px solid var(--wline);color:var(--wdim);}
+.edu-badge.red{border-color:rgba(217,0,0,.35);color:var(--red);background:rgba(217,0,0,.05);}
+.edu-note{font-size:.95rem;font-style:italic;color:rgba(245,243,238,.35);
+  border-top:1px solid var(--wline);padding-top:14px;line-height:1.6;}
+
+/* ══════════════════════════
+   PROJECTS
+══════════════════════════ */
+#projects{padding:120px 0;
+  background:linear-gradient(180deg,var(--black),#0d0005);}
+.pj-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.pj-card{background:rgba(245,243,238,.02);border:1px solid var(--wline);
+  padding:36px;position:relative;overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s;cursor:none;}
+.pj-card:hover{transform:translateY(-6px);border-color:rgba(217,0,0,.35);
+  box-shadow:0 20px 55px rgba(217,0,0,.07);}
+.pj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s;}
+.pj-card:hover::before{transform:scaleX(1);}
+.pj-n{font-family:'IBM Plex Mono';font-size:.58rem;letter-spacing:3px;
+  text-transform:uppercase;color:rgba(245,243,238,.28);margin-bottom:12px;}
+.pj-name{font-family:'Bebas Neue';font-size:1.7rem;letter-spacing:2px;
+  color:var(--white);margin-bottom:20px;line-height:1.15;}
+.pj-ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.pj-ul li{font-size:1.05rem;font-weight:400;line-height:1.7;
+  color:rgba(245,243,238,.68);padding-left:20px;position:relative;}
+.pj-ul li::before{content:'›';position:absolute;left:0;color:var(--red);font-size:1.1rem;}
+.pj-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px;}
+.ptag{font-family:'IBM Plex Mono';font-size:.58rem;letter-spacing:1px;padding:3px 11px;
+  border:1px solid rgba(217,0,0,.25);color:var(--red);background:rgba(217,0,0,.04);}
+
+/* ══════════════════════════
+   CERTIFICATIONS
+══════════════════════════ */
+#certs{padding:120px 0;background:var(--black);}
+.cr-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--wline);}
+.cr-card{background:var(--black);padding:40px 28px;text-align:center;
+  border:1px solid rgba(245,243,238,.04);position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s;}
+.cr-card:hover{border-color:rgba(217,0,0,.4);transform:translateY(-5px);background:#050005;}
+.cr-card::before{content:'';position:absolute;top:0;left:0;width:20px;height:2px;background:var(--red);}
+.cr-card::after{content:'';position:absolute;top:0;left:0;width:2px;height:20px;background:var(--red);}
+.cr-icon{width:58px;height:58px;border-radius:50%;border:1px solid rgba(217,0,0,.3);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+  font-size:1.6rem;position:relative;}
+.cr-icon::after{content:'';position:absolute;inset:-6px;border-radius:50%;
+  border:1px dashed rgba(217,0,0,.2);animation:spin 12s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cr-name{font-family:'Bebas Neue';font-size:1.15rem;letter-spacing:2px;
+  color:var(--white);margin-bottom:8px;line-height:1.3;}
+.cr-issuer{font-family:'IBM Plex Mono';font-size:.58rem;letter-spacing:1px;
+  color:rgba(245,243,238,.28);}
+
+/* ══════════════════════════
+   CONTACT — with form
+══════════════════════════ */
+#contact{padding:120px 0;
+  background:linear-gradient(180deg,#0d0005,var(--black));}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.ct-headline{font-family:'Bebas Neue';font-size:clamp(3rem,5.5vw,5.5rem);
+  line-height:.92;letter-spacing:1px;margin-bottom:24px;}
+.ct-headline em{color:var(--red);font-style:normal;}
+.ct-sub{font-size:1.2rem;font-style:italic;color:var(--wdim);
+  line-height:1.75;margin-bottom:40px;}
+.ct-info{display:flex;flex-direction:column;gap:0;}
+.ci{display:flex;align-items:center;gap:16px;padding:17px 20px;
+  border-bottom:1px solid var(--wline);transition:background .2s;}
+.ci:first-child{border-top:1px solid var(--wline);}
+.ci:hover{background:rgba(217,0,0,.03);}
+.ci-ico{width:38px;height:38px;border:1px solid rgba(217,0,0,.25);
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.ci-lbl{font-family:'IBM Plex Mono';font-size:.54rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--red);margin-bottom:3px;}
+.ci-val{font-size:1.05rem;font-weight:500;color:var(--white);}
+
+/* Resume CTA */
+.resume-bar{display:flex;align-items:center;gap:16px;padding:20px 22px;
+  border:1px solid rgba(217,0,0,.3);background:rgba(217,0,0,.04);
+  margin-top:28px;cursor:none;transition:all .25s;}
+.resume-bar:hover{border-color:var(--red);background:rgba(217,0,0,.09);}
+.resume-ico{width:44px;height:44px;border:1px solid var(--red);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.resume-txt .rh{font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:3px;
+  color:var(--white);display:block;}
+.resume-txt .rs{font-family:'IBM Plex Mono';font-size:.56rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--red);}
+.resume-arr{margin-left:auto;color:var(--red);font-size:1.3rem;}
+
+/* CONTACT FORM */
+.ct-form{display:flex;flex-direction:column;gap:18px;}
+.form-title{font-family:'Bebas Neue';font-size:1.8rem;letter-spacing:3px;
+  color:var(--white);margin-bottom:8px;}
+.form-sub{font-family:'IBM Plex Mono';font-size:.62rem;letter-spacing:1px;
+  color:var(--wdim);margin-bottom:28px;}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.f-group{display:flex;flex-direction:column;gap:7px;}
+.f-group.full{grid-column:1/-1;}
+.f-label{font-family:'IBM Plex Mono';font-size:.6rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--red);}
+.f-input,.f-select,.f-textarea{
+  font-family:'Cormorant Garamond';font-size:1.05rem;font-weight:400;
+  background:rgba(245,243,238,.03);border:1px solid var(--wline);
+  color:var(--white);padding:12px 16px;outline:none;
+  transition:border-color .2s,background .2s;resize:none;
+  font-style:normal;
+}
+.f-input::placeholder,.f-textarea::placeholder{color:rgba(245,243,238,.25);font-style:italic;}
+.f-input:focus,.f-select:focus,.f-textarea:focus{
+  border-color:rgba(217,0,0,.55);background:rgba(217,0,0,.04);}
+.f-select option{background:#05050a;color:var(--white);}
+.f-textarea{height:130px;}
+.f-submit{font-family:'IBM Plex Mono';font-size:.64rem;letter-spacing:3px;
+  text-transform:uppercase;padding:15px;background:var(--red);color:var(--white);
+  border:none;cursor:none;transition:all .25s;
+  display:flex;align-items:center;justify-content:center;gap:8px;}
+.f-submit:hover{background:var(--red-hi);transform:translateY(-2px);box-shadow:0 8px 28px rgba(217,0,0,.3);}
+.f-msg{font-family:'IBM Plex Mono';font-size:.62rem;letter-spacing:1px;
+  padding:12px 16px;border:1px solid;display:none;}
+.f-msg.ok{border-color:rgba(0,200,100,.4);color:#00c864;background:rgba(0,200,100,.05);}
+.f-msg.err{border-color:rgba(217,0,0,.4);color:var(--red);background:rgba(217,0,0,.05);}
+
+/* ─── FOOTER ─── */
+footer{position:relative;z-index:2;border-top:1px solid var(--wline);
+  padding:28px 52px;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(4,4,8,.95);}
+.f-brand{font-family:'Bebas Neue';font-size:1rem;letter-spacing:4px;}
+.f-brand b{color:var(--red);}
+.f-mid{font-family:'IBM Plex Mono';font-size:.56rem;letter-spacing:2px;color:rgba(245,243,238,.18);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hero-grid,.ct-grid,.edu-grid,.pj-grid,.cr-row,.journey-cards,.sk-grid{grid-template-columns:1fr}
+  .wrap{padding:0 24px}
+  footer{padding:22px 24px;flex-direction:column;gap:10px;text-align:center}
+  .journey-cards{gap:0}
+  .jcard{border-right:none;border-bottom:1px solid var(--wline);}
+}
+</style>
+</head>
+<body>
+<div id="cx"></div>
+<div id="cy"></div>
+<canvas id="bgc"></canvas>
+<div class="grain"></div>
+
+<!-- ══ NAV ══ -->
+<nav class="nav" id="mainNav">
+  <div class="nav-logo">NAGA<b>.</b></div>
+  <ul class="nav-links" id="navLinks">
+    <li><button class="nav-a act" onclick="goto('hero')">Home</button></li>
+    <li><button class="nav-a" onclick="goto('journey')">Story</button></li>
+    <li><button class="nav-a" onclick="goto('experience')">Work</button></li>
+    <li><button class="nav-a" onclick="goto('skills')">Skills</button></li>
+    <li><button class="nav-a" onclick="goto('education')">Education</button></li>
+    <li><button class="nav-a" onclick="goto('projects')">Projects</button></li>
+    <li><button class="nav-a" onclick="goto('contact')">Contact</button></li>
+  </ul>
+  <button class="nav-hire" onclick="goto('contact')">Hire Me</button>
+</nav>
+
+<!-- ══════════════════════════════
+     HERO
+══════════════════════════════ -->
+<section id="hero" style="min-height:100vh;display:flex;align-items:center;padding-top:66px;position:relative;overflow:hidden;">
+  <!-- Iowa State University Architecture Outline SVG -->
+  <div class="isu-bg">
+    <svg viewBox="0 0 900 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Beardshear Hall simplified architectural outline -->
+      <!-- Main building body -->
+      <rect x="200" y="180" width="500" height="280" stroke="white" stroke-width="1.2" fill="none"/>
+      <!-- Central dome -->
+      <path d="M390 180 L390 120 Q450 30 510 120 L510 180" stroke="white" stroke-width="1.5" fill="none"/>
+      <ellipse cx="450" cy="120" rx="30" ry="18" stroke="white" stroke-width="1.2" fill="none"/>
+      <path d="M435 110 L435 95 L465 95 L465 110" stroke="white" stroke-width="1" fill="none"/>
+      <!-- Lantern on dome -->
+      <rect x="443" y="80" width="14" height="18" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M443 80 L450 65 L457 80" stroke="white" stroke-width="1" fill="none"/>
+      <!-- Left wing -->
+      <rect x="80" y="220" width="120" height="240" stroke="white" stroke-width="1.2" fill="none"/>
+      <path d="M80 220 L140 160 L200 220" stroke="white" stroke-width="1.2" fill="none"/>
+      <!-- Right wing -->
+      <rect x="700" y="220" width="120" height="240" stroke="white" stroke-width="1.2" fill="none"/>
+      <path d="M700 220 L760 160 L820 220" stroke="white" stroke-width="1.2" fill="none"/>
+      <!-- Columns -->
+      <line x1="300" y1="180" x2="300" y2="460" stroke="white" stroke-width="1" opacity="0.7"/>
+      <line x1="340" y1="180" x2="340" y2="460" stroke="white" stroke-width="1" opacity="0.7"/>
+      <line x1="380" y1="180" x2="380" y2="460" stroke="white" stroke-width="1" opacity="0.7"/>
+      <line x1="420" y1="180" x2="420" y2="460" stroke="white" stroke-width="1" opacity="0.7"/>
+      <line x1="460" y1="180" x2="460" y2="460" stroke="white" stroke-width="1" opacity="0.7"/>
+      <line x1="500" y1="180" x2="500" y2="460" stroke="white" stroke-width="1" opacity="0.7"/>
+      <line x1="540" y1="180" x2="540" y2="460" stroke="white" stroke-width="1" opacity="0.7"/>
+      <line x1="580" y1="180" x2="580" y2="460" stroke="white" stroke-width="1" opacity="0.7"/>
+      <line x1="620" y1="180" x2="620" y2="460" stroke="white" stroke-width="1" opacity="0.7"/>
+      <!-- Pediment -->
+      <path d="M200 180 L450 100 L700 180" stroke="white" stroke-width="1.5" fill="none"/>
+      <!-- Steps -->
+      <rect x="220" y="460" width="460" height="10" stroke="white" stroke-width="1" fill="none"/>
+      <rect x="200" y="470" width="500" height="10" stroke="white" stroke-width="1" fill="none"/>
+      <rect x="180" y="480" width="540" height="10" stroke="white" stroke-width="1" fill="none"/>
+      <!-- Windows -->
+      <rect x="250" y="220" width="40" height="60" stroke="white" stroke-width=".8" fill="none" opacity=".6"/>
+      <rect x="310" y="220" width="40" height="60" stroke="white" stroke-width=".8" fill="none" opacity=".6"/>
+      <rect x="550" y="220" width="40" height="60" stroke="white" stroke-width=".8" fill="none" opacity=".6"/>
+      <rect x="610" y="220" width="40" height="60" stroke="white" stroke-width=".8" fill="none" opacity=".6"/>
+      <!-- Center door -->
+      <path d="M420 460 L420 360 Q450 330 480 360 L480 460" stroke="white" stroke-width="1" fill="none"/>
+      <!-- Text -->
+      <text x="450" y="498" text-anchor="middle" fill="white" font-family="IBM Plex Mono" font-size="11" letter-spacing="4" opacity=".5">IOWA STATE UNIVERSITY</text>
+    </svg>
+  </div>
+
+  <div class="wrap" style="width:100%;position:relative;z-index:3;">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">🇮🇳 Data Analyst · Houston, TX 🤠</div>
+        <h1 class="hero-name">
+          <span class="first">Naga</span> N.
+          <span class="last">Dadireddy</span>
+        </h1>
+        <p class="hero-role">
+          Business Analyst turning raw data into<br>
+          <strong>decisions that drive growth.</strong><br>
+          SQL · Python · Power BI · Process Strategy
+        </p>
+        <div class="hero-tags">
+          <span class="htag">2.5 yrs Experience</span>
+          <span class="htag">M.S. MIS · Iowa State</span>
+          <span class="htag">CAPM Certified</span>
+          <span class="htag">Published Researcher</span>
+          <span class="htag">Open to Work</span>
+        </div>
+        <div class="hero-btns">
+          <button class="btn-r" onclick="goto('experience')">View My Work</button>
+          <button class="btn-dl" onclick="downloadResume()">📄 Download Resume</button>
+          <button class="btn-o" onclick="goto('contact')">Let's Talk</button>
+        </div>
+      </div>
+
+      <!-- Stats card — only Experience & Certifications -->
+      <div class="hero-card">
+        <div class="hc-grid">
+          <div class="hc-cell">
+            <div class="hc-num" id="cnt1">0<span>+</span></div>
+            <div class="hc-lbl">Years Experience</div>
+          </div>
+          <div class="hc-cell">
+            <div class="hc-num" id="cnt2">0</div>
+            <div class="hc-lbl">Certifications</div>
+          </div>
+        </div>
+        <div class="hc-avail">
+          <div class="avdot"></div>
+          <span class="avtxt">AVAILABLE FOR HIRE · HOUSTON, TX</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span class="sc-txt">Scroll</span>
+    <div class="sc-line"></div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ══════════════════════════════
+     JOURNEY — WORLD MAP
+══════════════════════════════ -->
+<section id="journey">
+  <div class="wrap" style="padding-top:120px;padding-bottom:0;">
+    <div class="s-label rv">My Story</div>
+    <h2 class="s-ttl rv" style="margin-bottom:40px;">India <em>→</em> Iowa <em>→</em> Houston</h2>
+  </div>
+
+  <!-- WORLD MAP WITH ANIMATED FLIGHT PATH -->
+  <div class="wrap" style="padding-bottom:0;position:relative;z-index:3;">
+    <div class="map-container" style="height:420px;position:relative;">
+      <canvas id="world-canvas" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+      <!-- Location pins positioned via JS -->
+      <div id="pin-india" class="pin" style="position:absolute;left:70%;top:42%;">
+        <div class="pin-label">🇮🇳 India</div>
+        <div class="pin-dot"></div>
+        <div class="pin-sub">Bennett University</div>
+      </div>
+      <div id="pin-iowa" class="pin" style="position:absolute;left:22%;top:30%;">
+        <div class="pin-label">🌽 Iowa, USA</div>
+        <div class="pin-dot"></div>
+        <div class="pin-sub">Iowa State Univ.</div>
+      </div>
+      <div id="pin-houston" class="pin" style="position:absolute;left:17%;top:44%;">
+        <div class="pin-label">🤠 Houston, TX</div>
+        <div class="pin-dot"></div>
+        <div class="pin-sub">Available Now</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Story cards -->
+  <div class="wrap" style="padding-top:0;padding-bottom:120px;">
+    <div class="journey-cards">
+      <div class="jcard rv">
+        <div class="jcard-step">Chapter 01</div>
+        <span class="jcard-flag">🇮🇳</span>
+        <h3 class="jcard-title">Born in India</h3>
+        <div class="jcard-year">2019 — 2023</div>
+        <p class="jcard-desc">Grew up with a passion for technology and problem-solving. Earned a B.Tech in Computer Science from Bennett University, building the analytical foundation for a data-driven career.</p>
+        <span class="jcard-badge">Bennett University · India</span>
+      </div>
+      <div class="jcard rv d1">
+        <div class="jcard-step">Chapter 02</div>
+        <span class="jcard-flag">🌽</span>
+        <h3 class="jcard-title">Iowa State, USA</h3>
+        <div class="jcard-year">2024 — 2025</div>
+        <p class="jcard-desc">Crossed oceans chasing excellence. Earned an M.S. in Management Information Systems at Iowa State University with a 3.76 GPA — and published a cybersecurity research paper. Corn fields, big dreams.</p>
+        <span class="jcard-badge">Iowa State University · Ames, Iowa</span>
+      </div>
+      <div class="jcard rv d2">
+        <div class="jcard-step">Chapter 03</div>
+        <span class="jcard-flag">🤠</span>
+        <h3 class="jcard-title">Houston, Texas</h3>
+        <div class="jcard-year">2025 — Present</div>
+        <p class="jcard-desc">Now based in Houston, TX — where the energy sector meets big data. One sharp Business Analyst ready to turn complex numbers into strategic wins. The journey continues.</p>
+        <span class="jcard-badge">Houston, TX · Open to Work</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ══ EXPERIENCE ══ -->
+<section id="experience" style="padding:120px 0;background:var(--black);position:relative;">
+  <!-- ISU building watermark -->
+  <svg class="isu-exp-bg" viewBox="0 0 600 350" fill="none" xmlns="http://www.w3.org/2000/svg"
+    style="position:absolute;right:-3%;bottom:0;width:48%;opacity:.04;z-index:1;pointer-events:none;">
+    <rect x="120" y="120" width="360" height="200" stroke="white" stroke-width="1.5"/>
+    <path d="M120 120 L300 40 L480 120" stroke="white" stroke-width="2"/>
+    <path d="M255 120 L255 60 Q300 10 345 60 L345 120" stroke="white" stroke-width="1.5"/>
+    <ellipse cx="300" cy="62" rx="22" ry="14" stroke="white" stroke-width="1.2"/>
+    <rect x="292" y="50" width="16" height="14" stroke="white" stroke-width="1"/>
+    <line x1="200" y1="120" x2="200" y2="320" stroke="white" stroke-width=".8" opacity=".7"/>
+    <line x1="240" y1="120" x2="240" y2="320" stroke="white" stroke-width=".8" opacity=".7"/>
+    <line x1="280" y1="120" x2="280" y2="320" stroke="white" stroke-width=".8" opacity=".7"/>
+    <line x1="320" y1="120" x2="320" y2="320" stroke="white" stroke-width=".8" opacity=".7"/>
+    <line x1="360" y1="120" x2="360" y2="320" stroke="white" stroke-width=".8" opacity=".7"/>
+    <line x1="400" y1="120" x2="400" y2="320" stroke="white" stroke-width=".8" opacity=".7"/>
+    <rect x="140" y="160" width="50" height="80" stroke="white" stroke-width=".8" opacity=".6"/>
+    <rect x="410" y="160" width="50" height="80" stroke="white" stroke-width=".8" opacity=".6"/>
+    <rect x="275" y="250" width="50" height="70" stroke="white" stroke-width=".8"/>
+    <rect x="130" y="320" width="340" height="8" stroke="white" stroke-width=".8"/>
+  </svg>
+
+  <div class="wrap" style="position:relative;z-index:3;">
+    <div class="s-label rv">Work History</div>
+    <h2 class="s-ttl rv">Where I've <em>Made Impact</em></h2>
+    <div class="tl">
+      <div class="te rv">
+        <div class="te-dot"></div>
+        <div class="te-card">
+          <div class="te-co">Iowa State University</div>
+          <div class="te-period">Jan 2025 – Dec 2025 · Ames, Iowa, USA</div>
+          <div class="te-role">Tech Consultant</div>
+          <ul class="te-ul">
+            <li>Streamlined inventory data management in NetSuite, improving transaction accuracy and ensuring real-time product availability for over 1,000 purchases per semester.</li>
+            <li>Leveraged Apple SEED Training to deliver frontline technical support and assist with product configuration across departments.</li>
+          </ul>
+          <div class="te-chips">
+            <span class="chip">NetSuite</span><span class="chip">Apple SEED</span>
+            <span class="chip">Inventory Analytics</span><span class="chip">Technical Support</span>
+          </div>
+        </div>
+      </div>
+      <div class="te rv d1">
+        <div class="te-dot"></div>
+        <div class="te-card">
+          <div class="te-co">SmartServ</div>
+          <div class="te-period">Oct 2022 – Dec 2023 · India</div>
+          <div class="te-role">Business Analyst</div>
+          <ul class="te-ul">
+            <li>Conducted competitive and market analysis across 15+ SaaS platforms — insights directly shaped the product roadmap and go-to-market strategy.</li>
+            <li>Standardized sales performance reporting by defining KPI logic and building 10+ recurring reports, cutting manual reporting effort by 30%.</li>
+            <li>Analyzed full sales funnel metrics (lead → opportunity → close) to identify bottlenecks and drive conversion efficiency improvements across the GTM motion.</li>
+          </ul>
+          <div class="te-chips">
+            <span class="chip">SQL</span><span class="chip">Power BI</span>
+            <span class="chip">KPI Framework</span><span class="chip">GTM Strategy</span><span class="chip">SaaS Analysis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ══ SKILLS ══ -->
+<section id="skills" style="padding:120px 0;background:linear-gradient(180deg,var(--black),#0d0005,var(--black));">
+  <div class="wrap">
+    <div class="s-label rv">Technical Arsenal</div>
+    <h2 class="s-ttl rv">Skills &amp; <em>Expertise</em></h2>
+    <div class="sk-grid">
+      <div class="sk-cat rv"><div class="sk-cn">Data &amp; Analytics</div><div class="sk-tags"><span class="sk-tag">SQL</span><span class="sk-tag">Python</span><span class="sk-tag">Power BI</span><span class="sk-tag">Tableau</span><span class="sk-tag">Google Analytics</span></div></div>
+      <div class="sk-cat rv d1"><div class="sk-cn">Cloud &amp; Dev Tools</div><div class="sk-tags"><span class="sk-tag">Microsoft Azure</span><span class="sk-tag">GitHub</span></div></div>
+      <div class="sk-cat rv d2"><div class="sk-cn">Process &amp; PM</div><div class="sk-tags"><span class="sk-tag">Jira</span><span class="sk-tag">Lucidchart</span><span class="sk-tag">Kissflow</span><span class="sk-tag">Process Mapping</span><span class="sk-tag">SOPs</span></div></div>
+      <div class="sk-cat rv d3"><div class="sk-cn">Enterprise Systems</div><div class="sk-tags"><span class="sk-tag">NetSuite</span><span class="sk-tag">ERP Concepts</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ══ EDUCATION ══ -->
+<section id="education" style="padding:120px 0;background:var(--black);">
+  <div class="wrap">
+    <div class="s-label rv">Education</div>
+    <h2 class="s-ttl rv">Academic <em>Foundation</em></h2>
+    <div class="edu-grid">
+      <div class="edu-card rv">
+        <span class="edu-flag">🌽</span>
+        <div class="edu-type">Graduate · M.S. · 2024–2025</div>
+        <div class="edu-uni">Iowa State University</div>
+        <div class="edu-field">Master of Science in Management Information Systems</div>
+        <div class="edu-meta"><span class="edu-badge red">GPA: 3.76</span><span class="edu-badge">Ames, Iowa, USA</span></div>
+        <div class="edu-note">📄 Published Author: <em>"The Impact of Cybersecurity on Operations and Supply Chain Management"</em></div>
+      </div>
+      <div class="edu-card rv d1">
+        <span class="edu-flag">🇮🇳</span>
+        <div class="edu-type">Undergraduate · B.Tech · 2019–2023</div>
+        <div class="edu-uni">Bennett University</div>
+        <div class="edu-field">Bachelor of Technology in Computer Science</div>
+        <div class="edu-meta"><span class="edu-badge red">GPA: 3.2</span><span class="edu-badge">Greater Noida, India</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ══ PROJECTS ══ -->
+<section id="projects" style="padding:120px 0;background:linear-gradient(180deg,var(--black),#0d0005);">
+  <div class="wrap">
+    <div class="s-label rv">Selected Work</div>
+    <h2 class="s-ttl rv">Projects &amp; <em>Initiatives</em></h2>
+    <div class="pj-grid">
+      <div class="pj-card rv">
+        <div class="pj-n">// PROJECT 01 · ZenTrades</div>
+        <div class="pj-name">Process Improvement &amp; Sales Optimization</div>
+        <ul class="pj-ul">
+          <li>Modeled as-is and to-be workflows to identify bottlenecks and improve cross-functional collaboration.</li>
+          <li>Optimized outreach cadence and follow-up strategies to improve pipeline visibility and conversion performance.</li>
+          <li>Documented SOPs and created process maps to support change management and CRM adoption.</li>
+        </ul>
+        <div class="pj-tags"><span class="ptag">Process Maps</span><span class="ptag">CRM</span><span class="ptag">SOPs</span><span class="ptag">Sales Funnel</span></div>
+      </div>
+      <div class="pj-card rv d1">
+        <div class="pj-n">// PROJECT 02 · Bennett University</div>
+        <div class="pj-name">E-Health Care Management System</div>
+        <ul class="pj-ul">
+          <li>Led development of a hospital automation system spanning 5+ departments — reduced manual effort by 30% and turnaround time by 20%.</li>
+          <li>Engaged cross-functional stakeholders to gather requirements and define a comprehensive operational improvement roadmap.</li>
+        </ul>
+        <div class="pj-tags"><span class="ptag">Healthcare IT</span><span class="ptag">Automation</span><span class="ptag">Stakeholder Mgmt</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ══ CERTIFICATIONS ══ -->
+<section id="certs" style="padding:120px 0;background:var(--black);">
+  <div class="wrap">
+    <div class="s-label rv">Credentials</div>
+    <h2 class="s-ttl rv">Officially <em>Certified</em></h2>
+    <div class="cr-row">
+      <div class="cr-card rv"><div class="cr-icon">🛡️</div><div class="cr-name">CAPM — Certified Associate in Project Management</div><div class="cr-issuer">Project Management Institute</div></div>
+      <div class="cr-card rv d1"><div class="cr-icon">📊</div><div class="cr-name">Google Data Analytics Certificate</div><div class="cr-issuer">Google / Coursera</div></div>
+      <div class="cr-card rv d2"><div class="cr-icon">⚙️</div><div class="cr-name">Operations &amp; Process Management</div><div class="cr-issuer">Illinois Institute of Technology</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ══════════════════════════════
+     CONTACT + FORM
+══════════════════════════════ -->
+<section id="contact" style="padding:120px 0;background:linear-gradient(180deg,#0d0005,var(--black));">
+  <div class="wrap">
+    <div class="ct-grid">
+
+      <!-- LEFT — Info + Resume -->
+      <div>
+        <div class="s-label rv">Get In Touch</div>
+        <h2 class="ct-headline rv">
+          Let's build<br/>
+          something<br/><em>great</em><br/>together.
+        </h2>
+        <p class="ct-sub rv">Actively seeking Business Analyst &amp; Data Analyst roles. Based in Houston, TX — open to hybrid and remote.</p>
+
+        <div class="ct-info rv">
+          <div class="ci"><div class="ci-ico">📞</div><div><div class="ci-lbl">Phone</div><div class="ci-val">515.567.1680</div></div></div>
+          <div class="ci"><div class="ci-ico">✉️</div><div><div class="ci-lbl">Email</div><div class="ci-val">nikhildadireddy04@gmail.com</div></div></div>
+          <div class="ci"><div class="ci-ico">📍</div><div><div class="ci-lbl">Location</div><div class="ci-val">Houston, TX — Hybrid / Remote</div></div></div>
+          <div class="ci"><div class="ci-ico">🎓</div><div><div class="ci-lbl">Education</div><div class="ci-val">M.S. MIS · Iowa State University</div></div></div>
+        </div>
+
+        <!-- Resume Download -->
+        <div class="resume-bar rv" onclick="downloadResume()" style="margin-top:28px;">
+          <div class="resume-ico">📄</div>
+          <div class="resume-txt">
+            <span class="rh">Download Resume</span>
+            <span class="rs">Click to save · Updated 2026</span>
+          </div>
+          <span class="resume-arr">↓</span>
+        </div>
+      </div>
+
+      <!-- RIGHT — Contact Form -->
+      <div>
+        <div class="form-title rv">Send a Message</div>
+        <div class="form-sub rv">Fill in your details and I'll get back to you quickly.</div>
+
+        <div class="ct-form" id="contactForm">
+          <div class="f-row">
+            <div class="f-group">
+              <label class="f-label">Your Name *</label>
+              <input class="f-input" type="text" id="f-name" placeholder="Jane Smith" required/>
+            </div>
+            <div class="f-group">
+              <label class="f-label">Your Email *</label>
+              <input class="f-input" type="email" id="f-email" placeholder="jane@company.com" required/>
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="f-group">
+              <label class="f-label">Company</label>
+              <input class="f-input" type="text" id="f-company" placeholder="Acme Corp"/>
+            </div>
+            <div class="f-group">
+              <label class="f-label">I Am A</label>
+              <select class="f-select f-input" id="f-role">
+                <option value="">Select...</option>
+                <option>Recruiter</option>
+                <option>Hiring Manager</option>
+                <option>Team Lead</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-group full">
+            <label class="f-label">Subject *</label>
+            <input class="f-input" type="text" id="f-subject" placeholder="Job Opportunity — Data Analyst" required/>
+          </div>
+          <div class="f-group full">
+            <label class="f-label">Message *</label>
+            <textarea class="f-textarea" id="f-msg" placeholder="Hi Naga, we have an exciting opportunity..." required></textarea>
+          </div>
+          <button class="f-submit" onclick="sendForm()">
+            <span>Send Message</span>
+            <span>→</span>
+          </button>
+          <div class="f-msg ok" id="f-ok">✓ Message sent! Opening your email client now...</div>
+          <div class="f-msg err" id="f-err">⚠ Please fill in all required fields.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="f-brand">NAGA<b>.</b>DADIREDDY</div>
+  <div class="f-mid">🇮🇳 India → 🌽 Iowa → 🤠 Houston</div>
+  <div class="f-mid">© 2026 · Built with data &amp; heritage</div>
+</footer>
+
+<script>
+/* ──────────────────────────────
+   CURSOR
+────────────────────────────── */
+const CX=document.getElementById('cx'),CY=document.getElementById('cy');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;
+  CX.style.left=rx+'px';CX.style.top=ry+'px';
+  CY.style.left=mx+'px';CY.style.top=my+'px';
+  requestAnimationFrame(loop);})();
+document.addEventListener('mouseover',e=>{
+  if(e.target.closest('button,a,.te-card,.pj-card,.cr-card,.edu-card,.sk-tag,.htag,.resume-bar,.nav-hire,.f-submit'))
+    document.body.classList.add('hov');
+  else document.body.classList.remove('hov');
+});
+
+/* ──────────────────────────────
+   NAV SCROLL
+────────────────────────────── */
+function goto(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+
+// Active nav tracking
+const secs=document.querySelectorAll('section[id]');
+const navBtns=document.querySelectorAll('.nav-a');
+new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navBtns.forEach(b=>{b.classList.remove('act');if(b.getAttribute('onclick')?.includes(e.target.id))b.classList.add('act');});
+    }
+  });
+},{threshold:.4}).observe;
+secs.forEach(s=>new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){
+    navBtns.forEach(b=>{b.classList.remove('act');if(b.getAttribute('onclick')?.includes(e.target.id))b.classList.add('act');});
+  }});
+},{threshold:.35}).observe(s));
+
+/* ──────────────────────────────
+   ANIMATED COUNTERS
+────────────────────────────── */
+function animCount(el,target,dec,suffix,delay=0){
+  setTimeout(()=>{
+    let start=null;
+    function step(ts){
+      if(!start)start=ts;
+      const p=Math.min((ts-start)/1200,1);
+      const ease=1-Math.pow(1-p,3);
+      const v=ease*target;
+      el.innerHTML=(dec?v.toFixed(1):Math.floor(v))+(suffix||'');
+      if(p<1)requestAnimationFrame(step);
+      else el.innerHTML=(dec?target.toFixed(1):target)+(suffix||'');
+    }
+    requestAnimationFrame(step);
+  },delay);
+}
+const c1=document.getElementById('cnt1'),c2=document.getElementById('cnt2');
+const heroObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){
+    animCount(c1,2.5,true,'<span>+</span>',200);
+    animCount(c2,3,false,'',400);
+    heroObs.disconnect();
+  }});
+},{threshold:.5});
+heroObs.observe(document.getElementById('hero'));
+
+/* ──────────────────────────────
+   SCROLL REVEAL
+────────────────────────────── */
+const rvObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>rvObs.observe(el));
+// stagger children
+document.querySelectorAll('.journey-cards,.cr-row,.pj-grid,.edu-grid,.sk-grid').forEach(g=>{
+  [...g.children].forEach((c,i)=>{c.style.transitionDelay=i*.12+'s';});
+});
+document.querySelectorAll('.te').forEach((el,i)=>{el.style.transitionDelay=i*.14+'s';});
+
+/* ──────────────────────────────
+   PARTICLE CANVAS BACKGROUND
+────────────────────────────── */
+const bgc=document.getElementById('bgc');
+const bctx=bgc.getContext('2d');
+let BW,BH;
+function brs(){BW=bgc.width=window.innerWidth;BH=bgc.height=window.innerHeight;}
+brs();window.addEventListener('resize',brs);
+
+const SYMS=['SQL','KPI','σ','∑','μ','→','%','Δ','ETL','R²','BI'];
+class SP{
+  constructor(init){this.reset(init);}
+  reset(init=false){
+    this.x=Math.random()*BW;this.y=init?Math.random()*BH:BH+20;
+    this.t=SYMS[Math.floor(Math.random()*SYMS.length)];
+    this.sz=Math.random()*7+5;this.spd=Math.random()*.3+.1;
+    this.a=Math.random()*.14+.04;this.dx=(Math.random()-.5)*.2;
+    this.c=Math.random()<.6?`rgba(217,0,0,${this.a})`:`rgba(245,243,238,${this.a*0.6})`;
+    this.life=0;this.ml=Math.random()*450+150;
+  }
+  update(){this.y-=this.spd;this.x+=this.dx;this.life++;if(this.y<-20||this.life>this.ml)this.reset();}
+  draw(){bctx.font=`${this.sz}px 'IBM Plex Mono',monospace`;bctx.fillStyle=this.c;bctx.fillText(this.t,this.x,this.y);}
+}
+class ND{
+  constructor(){this.x=Math.random()*BW;this.y=Math.random()*BH;
+    this.vx=(Math.random()-.5)*.28;this.vy=(Math.random()-.5)*.28;
+    this.r=Math.random()*1.8+.4;this.a=Math.random()*.18+.05;
+    this.c=Math.random()<.65?`rgba(217,0,0,${this.a})`:`rgba(245,243,238,${this.a*.5})`;}
+  update(){this.x+=this.vx;this.y+=this.vy;
+    if(this.x<0)this.x=BW;if(this.x>BW)this.x=0;
+    if(this.y<0)this.y=BH;if(this.y>BH)this.y=0;}
+  draw(){bctx.beginPath();bctx.arc(this.x,this.y,this.r,0,Math.PI*2);bctx.fillStyle=this.c;bctx.fill();}
+}
+function drawConns(ns){
+  for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){
+    const dx=ns[i].x-ns[j].x,dy=ns[i].y-ns[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<85){bctx.beginPath();bctx.moveTo(ns[i].x,ns[i].y);bctx.lineTo(ns[j].x,ns[j].y);
+      bctx.strokeStyle=`rgba(217,0,0,${(1-d/85)*.07})`;bctx.lineWidth=.5;bctx.stroke();}
+  }
+}
+const syms=Array.from({length:50},(_,i)=>new SP(true));
+const nds=Array.from({length:65},()=>new ND());
+let pmx=BW/2,pmy=BH/2;
+document.addEventListener('mousemove',e=>{pmx=e.clientX;pmy=e.clientY;});
+function bgFrame(){
+  bctx.clearRect(0,0,BW,BH);
+  nds.forEach(n=>{n.update();n.draw();});drawConns(nds);
+  nds.forEach(n=>{const dx=n.x-pmx,dy=n.y-pmy,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<90){n.vx+=dx/d*.03;n.vy+=dy/d*.03;const s=Math.sqrt(n.vx*n.vx+n.vy*n.vy);if(s>.65){n.vx*=.95;n.vy*=.95;}}});
+  syms.forEach(s=>{s.update();s.draw();});
+  requestAnimationFrame(bgFrame);
+}
+bgFrame();
+
+/* ──────────────────────────────
+   WORLD MAP CANVAS
+────────────────────────────── */
+(function initWorldMap(){
+  const canvas=document.getElementById('world-canvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  let W,H,frame=0;
+  function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
+  resize();
+  const ro=new ResizeObserver(resize);ro.observe(canvas);
+
+  // Simplified world map continent outlines (normalized 0-1 coordinates)
+  // These are highly simplified polygon shapes for continents
+  const continents=[
+    // North America
+    {pts:[[.07,.18],[.25,.12],[.32,.18],[.35,.25],[.28,.38],[.22,.45],[.12,.42],[.06,.32],[.07,.18]],c:'rgba(245,243,238,0.12)'},
+    // South America
+    {pts:[[.18,.45],[.28,.45],[.32,.58],[.3,.72],[.24,.78],[.18,.72],[.16,.58],[.18,.45]],c:'rgba(245,243,238,0.12)'},
+    // Europe
+    {pts:[[.42,.14],[.52,.12],[.56,.2],[.54,.28],[.48,.3],[.44,.24],[.42,.14]],c:'rgba(245,243,238,0.12)'},
+    // Africa
+    {pts:[[.44,.3],[.54,.28],[.58,.42],[.56,.62],[.48,.72],[.42,.62],[.4,.44],[.44,.3]],c:'rgba(245,243,238,0.12)'},
+    // Asia
+    {pts:[[.55,.12],[.72,.1],[.85,.18],[.9,.28],[.85,.38],[.72,.42],[.6,.38],[.54,.28],[.55,.12]],c:'rgba(245,243,238,0.12)'},
+    // Australia
+    {pts:[[.72,.52],[.88,.5],[.92,.62],[.86,.7],[.74,.7],[.7,.62],[.72,.52]],c:'rgba(245,243,238,0.12)'},
+  ];
+
+  // Key locations (normalized)
+  const locs={
+    india:{x:.72,y:.36,label:'India'},
+    iowa:{x:.2,y:.28,label:'Iowa'},
+    houston:{x:.17,y:.38,label:'Houston'},
+  };
+
+  // Bezier control points for flight path
+  function bezier(t,p0,p1,p2,p3){
+    const mt=1-t;
+    return{
+      x:mt*mt*mt*p0.x+3*mt*mt*t*p1.x+3*mt*t*t*p2.x+t*t*t*p3.x,
+      y:mt*mt*mt*p0.y+3*mt*mt*t*p1.y+3*mt*t*t*p2.y+t*t*t*p3.y
+    };
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    // Draw continents
+    continents.forEach(cont=>{
+      ctx.beginPath();
+      cont.pts.forEach((p,i)=>{
+        const x=p[0]*W,y=p[1]*H;
+        i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      });
+      ctx.closePath();
+      ctx.fillStyle=cont.c;ctx.fill();
+      ctx.strokeStyle='rgba(245,243,238,0.18)';ctx.lineWidth=1;ctx.stroke();
+    });
+
+    // Grid lines (lat/long feel)
+    ctx.strokeStyle='rgba(245,243,238,0.045)';ctx.lineWidth=.5;
+    for(let i=0;i<=10;i++){
+      ctx.beginPath();ctx.moveTo(i*W/10,0);ctx.lineTo(i*W/10,H);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,i*H/10);ctx.lineTo(W,i*H/10);ctx.stroke();
+    }
+
+    // Animated flight path India → Iowa (red) and Iowa → Houston (dim red)
+    const t1=(frame%240)/240; // India → Iowa
+    const t2=(frame%180)/180; // Iowa → Houston
+
+    const india={x:locs.india.x*W,y:locs.india.y*H};
+    const iowa={x:locs.iowa.x*W,y:locs.iowa.y*H};
+    const houston={x:locs.houston.x*W,y:locs.houston.y*H};
+
+    // Control points for arcs (curving over the globe)
+    const cp1a={x:india.x*.5+iowa.x*.5,y:india.y*.5+iowa.y*.5-H*.28};
+    const cp1b={x:india.x*.3+iowa.x*.7,y:india.y*.3+iowa.y*.7-H*.15};
+    const cp2a={x:(iowa.x+houston.x)/2,y:Math.min(iowa.y,houston.y)-H*.08};
+    const cp2b=cp2a;
+
+    // Draw full path (static, dashed)
+    ctx.setLineDash([6,5]);ctx.lineWidth=1;
+
+    // India → Iowa
+    ctx.beginPath();ctx.moveTo(india.x,india.y);
+    ctx.bezierCurveTo(cp1a.x,cp1a.y,cp1b.x,cp1b.y,iowa.x,iowa.y);
+    ctx.strokeStyle='rgba(217,0,0,0.35)';ctx.stroke();
+
+    // Iowa → Houston
+    ctx.beginPath();ctx.moveTo(iowa.x,iowa.y);
+    ctx.bezierCurveTo(cp2a.x,cp2a.y,cp2b.x,cp2b.y,houston.x,houston.y);
+    ctx.strokeStyle='rgba(217,0,0,0.2)';ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Animated plane on India → Iowa
+    const pt1=bezier(t1,india,cp1a,cp1b,iowa);
+    ctx.font='16px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.globalAlpha=.95;
+    ctx.fillText('✈',pt1.x,pt1.y);
+
+    // Animated dot on Iowa → Houston
+    const pt2=bezier(t2,iowa,cp2a,cp2b,houston);
+    ctx.beginPath();ctx.arc(pt2.x,pt2.y,5,0,Math.PI*2);
+    ctx.fillStyle='var(--red)';ctx.globalAlpha=.9;ctx.fill();
+    ctx.globalAlpha=1;
+
+    // Location dots and labels
+    Object.entries(locs).forEach(([key,loc])=>{
+      const x=loc.x*W,y=loc.y*H;
+      // Outer ring
+      ctx.beginPath();ctx.arc(x,y,18,0,Math.PI*2);
+      ctx.strokeStyle='rgba(217,0,0,0.25)';ctx.lineWidth=1;ctx.stroke();
+      // Pulse ring
+      const pr=18+(Math.sin(frame*.08)*8);
+      ctx.beginPath();ctx.arc(x,y,pr,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(217,0,0,${.15-pr*.004})`;ctx.lineWidth=1;ctx.stroke();
+      // Dot
+      ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);
+      ctx.fillStyle='#D90000';ctx.fill();
+      ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);
+      ctx.fillStyle='#fff';ctx.fill();
+    });
+
+    // Connection glow at origin
+    [india,iowa,houston].forEach(p=>{
+      const grd=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,40);
+      grd.addColorStop(0,'rgba(217,0,0,0.15)');grd.addColorStop(1,'transparent');
+      ctx.fillStyle=grd;ctx.beginPath();ctx.arc(p.x,p.y,40,0,Math.PI*2);ctx.fill();
+    });
+
+    frame++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ──────────────────────────────
+   CONTACT FORM → MAILTO
+────────────────────────────── */
+function sendForm(){
+  const name=document.getElementById('f-name').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const company=document.getElementById('f-company').value.trim();
+  const role=document.getElementById('f-role').value;
+  const subject=document.getElementById('f-subject').value.trim();
+  const msg=document.getElementById('f-msg').value.trim();
+  const ok=document.getElementById('f-ok');
+  const err=document.getElementById('f-err');
+
+  ok.style.display='none';err.style.display='none';
+
+  if(!name||!email||!subject||!msg){
+    err.style.display='block';
+    setTimeout(()=>err.style.display='none',3500);
+    return;
+  }
+
+  const body=`Hi Naga,\n\nMy name is ${name}${company?` and I work at ${company}`:''}.${role?` I am a ${role}.`:''}\n\n${msg}\n\nBest regards,\n${name}\n${email}`;
+  const mailtoLink=`mailto:nikhildadireddy04@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href=mailtoLink;
+  ok.style.display='block';
+  setTimeout(()=>ok.style.display='none',5000);
+}
+
+/* ──────────────────────────────
+   RESUME DOWNLOAD
+────────────────────────────── */
+function downloadResume(){
+  const content=`NAGA N. DADIREDDY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Phone: 515.567.1680  |  Email: nikhildadireddy04@gmail.com
+Location: Houston, TX  |  Open to: Hybrid & Remote
+
+SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Business Analyst with 2.5 years of experience supporting cross-functional,
+technology-driven initiatives. Skilled in process mapping, KPI tracking, stakeholder
+collaboration, and data analysis using SQL, Python, and Power BI to improve operational
+efficiency and support strategic business priorities.
+
+EDUCATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Iowa State University  |  Jan 2024 – Dec 2025  |  GPA: 3.76
+Master of Science in Management Information Systems
+• Research: "The Impact of Cybersecurity on Operations and Supply Chain Management"
+  (Published Author)
+
+Bennett University  |  Jul 2019 – Jul 2023  |  GPA: 3.2
+Bachelor of Technology in Computer Science
+
+EXPERIENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Iowa State University  |  Tech Consultant  |  Jan 2025 – Dec 2025  |  Ames, IA
+• Streamlined inventory data management in NetSuite to improve transaction accuracy
+  and ensure real-time product availability for over 1,000 purchases per semester.
+• Leveraged Apple SEED Training to deliver frontline technical support and assist
+  with product configuration.
+
+SmartServ  |  Business Analyst  |  Oct 2022 – Dec 2023  |  India
+• Conducted competitive and market analysis across 15+ SaaS platforms, generating
+  insights that shaped product road map and go-to-market strategy.
+• Standardized sales performance reporting by defining KPI logic and building 10+
+  recurring reports, reducing manual reporting effort by 30%.
+• Analyzed sales funnel metrics (lead > opportunity > close) to evaluate pipeline
+  health, identify bottlenecks, and drive improvements in conversion efficiency.
+
+PROJECTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Process Improvement & Sales Optimization  |  ZenTrades
+• Modeled as-is and to-be workflows to identify bottlenecks and improve collaboration.
+• Optimized outreach cadence and follow-up strategies to improve pipeline visibility.
+• Documented SOPs and created process maps to support change management & CRM adoption.
+
+E-Health Care Management System  |  Bennett University
+• Led development of a hospital automation system across 5+ departments, reducing
+  manual effort by 30% and turnaround time by 20%.
+• Engaged stakeholders to gather requirements and define a road map for improvements.
+
+SKILLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Data & Analytics:      SQL, Python, Power BI, Tableau, Google Analytics
+Cloud & Dev Tools:     Microsoft Azure, GitHub
+Process & PM Tools:    Jira, Lucidchart, Kissflow
+Enterprise Systems:    NetSuite, ERP Concepts
+
+CERTIFICATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• CAPM – Certified Associate in Project Management
+• Google Data Analytics Certificate
+• Operations & Process Management – Illinois Institute of Technology`;
+
+  const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='Naga_N_Dadireddy_Resume.txt';
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
